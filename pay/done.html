@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pcMu6TT19OZD3ke1B9zTs76dWu8zLTiESLNba6Q/Phg='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sLPIU1Ge9JWPV0lN5DxGxT9MB7VnVpmV1D2B8G/hE7g='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Konsel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%22104%22%20height%3D%2296%22%20rx%3D%2240%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2254%22%20r%3D%2215%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2254%22%20r%3D%2215%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2256%22%20r%3D%228.5%22%20fill%3D%22%23d97757%22/%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2256%22%20r%3D%228.5%22%20fill%3D%22%234b56e0%22/%3E%3Cpath%20d%3D%22M48%2080q12%2010%2024%200%22%20stroke%3D%22%23231f17%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
@@ -63,6 +63,6 @@ footer{padding:24px 22px 48px;font-size:13px;color:var(--muted);text-align:cente
 <body>
 <header class="bar"><a href="/"><svg class="face" viewBox="0 0 120 120" aria-hidden="true"><rect class="skin" x="8" y="12" width="104" height="96" rx="40" fill="#ffc93c"/><circle cx="44" cy="54" r="15" fill="#fff"/><circle cx="76" cy="54" r="15" fill="#fff"/><circle class="pupil" cx="46" cy="56" r="8.5" fill="#d97757"/><circle class="pupil" cx="78" cy="56" r="8.5" fill="#4b56e0"/><path d="M48 80q12 10 24 0" stroke="#231f17" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Konsel</a></header>
 <main class="pay"><div class="chk" aria-hidden="true">✓</div><h1 id="h"></h1><p id="b"></p></main>
-<script>(function(){var en=!/^ko/i.test(navigator.language||''),T={"done": ["결제 수단 등록을 마쳤습니다", "Payment method saved"], "done_b": ["이 탭을 닫고 Konsel 앱으로 돌아가 주세요.", "Close this tab and return to the Konsel app."]};document.documentElement.lang=en?'en':'ko';document.getElementById('h').textContent=T.done[en?1:0];document.getElementById('b').textContent=T.done_b[en?1:0];})();</script>
+<script>(function(){var en=!/^ko/i.test(navigator.language||''),T={"done": ["결제 수단을 등록했습니다", "Payment method added"], "done_b": ["Konsel 앱으로 돌아가 주세요.", "Go back to the Konsel app."]};document.documentElement.lang=en?'en':'ko';document.getElementById('h').textContent=T.done[en?1:0];document.getElementById('b').textContent=T.done_b[en?1:0];})();</script>
 </body>
 </html>
