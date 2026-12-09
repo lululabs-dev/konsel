@@ -1,6 +1,6 @@
 # Konsel
 
-> A Mac app that puts Claude Code, Codex, Grok Build, Copilot and Antigravity in one chat room. Each AI answers, then they check each other's answers and fix mistakes. Link a folder and the AIs create and edit files in a copy; your original changes only when you press 'Apply to my folder'. Free for the first 7 days.
+> A Mac app that puts Claude Code, Codex, Grok Build, Copilot and Antigravity in one chat. Each AI answers, then they check each other's answers and fix mistakes. Link a folder and the AIs create and edit files in a copy. Your original changes only when you press 'Apply to my folder'. Free for the first 7 days.
 
 Konsel is a macOS app by LuluLabs Inc. It is free for the first 7 days, then a monthly or yearly subscription (pricing.html). It runs each AI company's official Mac program (Claude Code, Codex, Grok Build, GitHub Copilot CLI, Antigravity) with the user's own account, so several AIs answer and review each other in one chat. Conversations and memory stay on the user's Mac. Users sign up with a Google or Apple account the first time they open the app.
 
