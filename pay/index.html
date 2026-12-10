@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J5Youj+NwEIJVyWlCCNsf3AcYwUAOTjD9DPxJ43/iRg=' https://cdn.paddle.com; frame-src https://sandbox-buy.paddle.com https://sandbox-cdn.paddle.com; style-src 'unsafe-inline' https://sandbox-cdn.paddle.com; img-src data: https://sandbox-cdn.paddle.com; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-684/PRo+E/mT/RD96CWElJ63Glms5YwaONlPzGc73+g=' https://cdn.paddle.com; frame-src https://sandbox-buy.paddle.com https://sandbox-cdn.paddle.com; style-src 'unsafe-inline' https://sandbox-cdn.paddle.com; img-src data: https://sandbox-cdn.paddle.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Konsel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%22104%22%20height%3D%2296%22%20rx%3D%2240%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2254%22%20r%3D%2215%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2254%22%20r%3D%2215%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2256%22%20r%3D%228.5%22%20fill%3D%22%23d97757%22/%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2256%22%20r%3D%228.5%22%20fill%3D%22%234b56e0%22/%3E%3Cpath%20d%3D%22M48%2080q12%2010%2024%200%22%20stroke%3D%22%23231f17%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
@@ -63,13 +63,15 @@ footer{padding:24px 22px 48px;font-size:13px;color:var(--muted);text-align:cente
 <body>
 <header class="bar"><a href="/"><svg class="face" viewBox="0 0 120 120" aria-hidden="true"><rect class="skin" x="8" y="12" width="104" height="96" rx="40" fill="#ffc93c"/><circle cx="44" cy="54" r="15" fill="#fff"/><circle cx="76" cy="54" r="15" fill="#fff"/><circle class="pupil" cx="46" cy="56" r="8.5" fill="#d97757"/><circle class="pupil" cx="78" cy="56" r="8.5" fill="#4b56e0"/><path d="M48 80q12 10 24 0" stroke="#231f17" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Konsel</a></header>
 <main class="pay"><div aria-live="polite"><h1 id="h"></h1><p id="b"></p></div><p class="act"><button type="button" id="re" hidden></button></p><p class="err" id="err" role="alert"></p><noscript><p lang="ko">결제 창을 열려면 브라우저의 자바스크립트를 켜 주세요.</p><p lang="en">Turn on JavaScript in your browser to open the payment page.</p></noscript></main>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>(function(){
+  var framed = true;
+  try { framed = window.top !== window.self; } catch (_) { framed = true; }
+  if (framed) { document.body.replaceChildren(); return; }
   var en = !/^ko/i.test(navigator.language || ''), T = {"wait": ["결제 창 여는 중", "Opening the payment page"], "wait_b": ["결제 창이 보이지 않으면 Konsel 앱에서 다시 시작해 주세요.", "If nothing opens, start again from the Konsel app."], "none": ["Konsel 앱에서 시작해 주세요", "Start from the Konsel app"], "none_b": ["구독 화면에서 결제를 시작해 주세요.", "Start payment from the subscription screen in Konsel."], "closed": ["결제 창을 닫았습니다", "Payment page closed"], "closed_b": ["결제 수단을 등록하려면 다시 열어 주세요.", "Reopen it to add your payment method."], "reopen": ["결제 창 다시 열기", "Reopen payment page"], "fail": ["결제 수단을 확인하지 못했습니다. 다른 결제 수단으로 다시 시도해 주세요.", "Could not verify the payment method. Try another one."], "error": ["결제 창을 열지 못했습니다. Konsel 앱에서 다시 시작해 주세요.", "Could not open the payment page. Start again from Konsel."]}, t = function(k){ return T[k][en ? 1 : 0]; };
   document.documentElement.lang = en ? 'en' : 'ko';
   var h = document.getElementById('h'), b = document.getElementById('b'), err = document.getElementById('err'), re = document.getElementById('re');
   var q = new URLSearchParams(location.search).getAll('_ptxn'), txn = q.length === 1 && /^txn_[a-z0-9]{26}$/.test(q[0]) ? q[0] : '';
-  var has = !!txn && window.top === window.self, done = false;
+  var has = !!txn, done = false;
   function show(k){ h.textContent = t(k); b.textContent = t(k + '_b'); re.hidden = k !== 'closed'; }
   re.textContent = t('reopen');
   show(has ? 'wait' : 'none');
@@ -93,27 +95,35 @@ footer{padding:24px 22px 48px;font-size:13px;color:var(--muted);text-align:cente
   // 한 단어(trial, paid)만 같은 출처의 sessionStorage에 둔다. 메일, 거래 번호, 금액은 두지 않는다. 정하지 못하면 앞선 값을 지운다.
   function keep(k){ try { if (k) sessionStorage.setItem('konsel.pay.kind', k); else sessionStorage.removeItem('konsel.pay.kind'); } catch (_) {} }
   keep('');
-  if (!window.Paddle) return fail('error');
-  // 닫은 결제 창은 주소에서 확인한 그 거래로만 다시 연다.
-  re.addEventListener('click', function(){
-    show('wait'); err.classList.remove('on');
-    try { Paddle.Checkout.open({ transactionId: txn }); } catch (_) { fail('error'); }
-  });
-  try {
-    if ('sandbox' === 'sandbox') Paddle.Environment.set('sandbox');
-    Paddle.Initialize({
-      token: 'test_f6f40812aea59810c8b14f7802b',
-      checkout: { settings: { displayMode: 'overlay', theme: 'light', locale: en ? 'en' : 'ko', allowLogout: false, successUrl: location.origin + '/pay/done' } },
-      eventCallback: function(e){
-        var n = e && e.name;
-        if (n === 'checkout.payment.failed' || n === 'checkout.payment.error') fail('fail');
-        else if (n === 'checkout.error') fail('error');
-        else if (n === 'checkout.payment.initiated') err.classList.remove('on');
-        else if (n === 'checkout.completed') { done = true; err.classList.remove('on'); keep(kind(e.data)); }
-        else if (n === 'checkout.closed' && !done) show('closed');
-      }
+  // Paddle.js는 위 확인(iframe 아님, _ptxn 형식, 주소 정리)을 모두 지난 뒤에만 읽는다.
+  var s = document.createElement('script');
+  s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+  s.onerror = function(){ fail('error'); };
+  s.onload = start;
+  document.head.appendChild(s);
+  function start(){
+    if (!window.Paddle) return fail('error');
+    // 닫은 결제 창은 주소에서 확인한 그 거래로만 다시 연다.
+    re.addEventListener('click', function(){
+      show('wait'); err.classList.remove('on');
+      try { Paddle.Checkout.open({ transactionId: txn }); } catch (_) { fail('error'); }
     });
-  } catch (_) { fail('error'); }
+    try {
+      if ('sandbox' === 'sandbox') Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: 'test_f6f40812aea59810c8b14f7802b',
+        checkout: { settings: { displayMode: 'overlay', theme: 'light', locale: en ? 'en' : 'ko', allowLogout: false, successUrl: location.origin + '/pay/done' } },
+        eventCallback: function(e){
+          var n = e && e.name;
+          if (n === 'checkout.payment.failed' || n === 'checkout.payment.error') fail('fail');
+          else if (n === 'checkout.error') fail('error');
+          else if (n === 'checkout.payment.initiated') err.classList.remove('on');
+          else if (n === 'checkout.completed') { done = true; err.classList.remove('on'); keep(kind(e.data)); }
+          else if (n === 'checkout.closed' && !done) show('closed');
+        }
+      });
+    } catch (_) { fail('error'); }
+  }
 })();</script>
 </body>
 </html>
