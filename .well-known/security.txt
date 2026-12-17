@@ -1,0 +1,4 @@
+Contact: mailto:support@lululabs.ai
+Expires: 2027-11-30T00:00:00Z
+Preferred-Languages: ko, en
+Canonical: https://konsel.lululabs.ai/.well-known/security.txt

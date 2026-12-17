@@ -1,6 +1,6 @@
 # Konsel
 
-> A Mac app that puts Claude Code, Codex, Grok Build, Copilot and Antigravity in one chat. Each AI answers, then they check each other's answers and fix mistakes. Link a folder and the AIs create and edit files in a copy. Your original changes only when you press 'Apply to my folder'. Free for the first 7 days.
+> A Mac app that puts Claude Code, Codex, Grok Build, Copilot and Antigravity in one chat. Each AI answers, then they check each other's answers and fix mistakes. Connect a folder and the AIs create and edit files in a copy. When a request ends, Konsel applies the changes to the original folder, and you can undo each request. It asks before deleting files, pushing to GitHub, sending, or paying. Free for the first 7 days.
 
 Konsel is a macOS app by LuluLabs Inc. It is free for the first 7 days, then a monthly or yearly subscription (pricing.html). It runs each AI company's official Mac program (Claude Code, Codex, Grok Build, GitHub Copilot CLI, Antigravity) with the user's own account, so several AIs answer and review each other in one chat. Conversations and memory stay on the user's Mac. Users sign up with a Google or Apple account the first time they open the app.
 
@@ -22,7 +22,7 @@ You sign up with a Google or Apple account. You won't create a password. You sig
 Only on your Mac. When an AI answers, the conversation is sent to that AI's provider (Anthropic, OpenAI, xAI, Cursor, GitHub or Google). When you make images or videos, the prompt goes to the creative service you connected, such as Higgsfield. The company that makes Konsel never receives your conversations.
 
 ### Can the AIs change my files?
-In a chat without a linked folder, the AIs only read files. When you link a folder, the AIs edit a copy of it, and the original changes only when you press "Apply to my folder". You can undo it until you push to GitHub. Commands that change files outside the copy or go online ask for your permission first. They also ask before reading a web page or connecting to any address other than their own company's servers.
+In a chat without a connected folder, the AIs only read files. When you connect a folder, the AIs edit a copy of it. When a request ends, Konsel applies the changes to the original folder, and you can undo each request. It asks before deleting files, pushing to GitHub, sending, or paying. You can undo it until you push to GitHub. Commands that change files outside the copy or go online ask for your permission first. They also ask before reading a web page or connecting to any address other than their own company's servers.
 
 ### What usage data does Konsel send?
 Once a day: the app version, the macOS version, the display language, your account number, the names of the connected AIs, and how many times you opened the app, messages you sent, answers you got, new chats and documents you saved. Installs, AI connections, unfinished AI sign-ins and errors are sent by type only when they happen, up to 10 a day. Never your conversations, name, email or file paths. It goes to PostHog's servers in Germany. You choose whether to send it when you sign up, and can change it later in Settings.
@@ -32,4 +32,4 @@ Use "Send feedback" in Settings. In a chat, say "Tell them this is annoying" and
 
 ## 한국어
 
-Claude Code, Codex, Grok Build, Copilot, Antigravity를 한 대화에 연결하는 Mac 앱입니다. AI들이 각자 답하고 서로의 답에서 틀린 부분을 찾아 바로잡습니다. 폴더를 연결하면 AI들이 사본에서 파일을 만들고 고칩니다. 바뀐 파일은 '내 폴더에 반영'을 누를 때만 원본에 들어갑니다. 처음 7일은 무료입니다.
+Claude Code, Codex, Grok Build, Copilot, Antigravity를 한 대화에 연결하는 Mac 앱입니다. AI들이 각자 답하고 서로의 답에서 틀린 부분을 찾아 바로잡습니다. 폴더를 연결하면 AI들이 사본에서 파일을 만들고 고칩니다. 요청이 끝나면 Konsel이 바뀐 파일을 원본 폴더에 반영하고 요청마다 되돌릴 수 있습니다. 파일 삭제, GitHub에 올리기, 보내기, 결제 전에 허용을 받습니다. 처음 7일은 무료입니다.
